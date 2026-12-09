@@ -1,0 +1,10 @@
+# reference photos and working files (not part of the site)
+*.jpg
+Screenshot*.png
+index.original.html
+.claude/
+# old template images no longer used
+assets/*
+!assets/gramophone-4ORFs1Vv.png
+images/hero.png
+images/hero.webp
