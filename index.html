@@ -75,35 +75,21 @@ h2.script{font-size:clamp(2.7rem,12.5vw,3.4rem)}
 .js .reveal{opacity:0;transform:translateY(26px);transition:opacity 1.1s ease,transform 1.1s ease}
 .js .reveal.in{opacity:1;transform:none}
 
-/* ---------- champagne curtain gate ---------- */
-.gate{position:fixed;inset:0;z-index:60;display:none;place-items:center;overflow:hidden;cursor:pointer}
-.js .gate{display:grid}
-.gate .drape{position:absolute;top:0;bottom:0;width:50.5%;transition:transform 1.9s cubic-bezier(.7,0,.25,1);
-  background:
-    linear-gradient(180deg,rgba(107,68,40,.25),transparent 18%,transparent 80%,rgba(107,68,40,.28)),
-    repeating-linear-gradient(90deg,#c4a473 0,#e6d3ad 20px,#fff5df 31px,#e2cda3 45px,#bf9f6c 62px)}
-.gate .drape.l{left:0;box-shadow:inset -30px 0 40px rgba(107,68,40,.25)}
-.gate .drape.r{right:0;box-shadow:inset 30px 0 40px rgba(107,68,40,.25)}
-.gate .drape::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;
-  background:radial-gradient(circle at 50% 35%,#fff 0 1px,#f1e8d6 2.2px,#b5a283 3.8px,transparent 4.3px) 0 0/11px 16px repeat-x,linear-gradient(var(--gold),var(--gold)) top/100% 3px no-repeat}
-.gate .valance{position:absolute;top:0;left:0;right:0;height:70px;z-index:2;transition:transform 1.4s ease .5s;
-  background:radial-gradient(60px 46px at 60px 0,#d8bf8f 98%,transparent) 0 0/120px 46px repeat-x,linear-gradient(#b9965e,#d8bf8f) top/100% 24px no-repeat;filter:drop-shadow(0 6px 10px rgba(107,68,40,.3))}
-.gate .seal{position:relative;z-index:3;text-align:center;transition:opacity .7s ease,transform .7s ease}
-.medallion{width:132px;height:132px;margin:0 auto;border-radius:50%;display:grid;place-items:center;position:relative;
-  background:radial-gradient(circle at 35% 30%,#fffdf8,#f1e4c9 75%);box-shadow:0 0 0 1px var(--gold),0 0 0 6px var(--ivory),0 0 0 7px rgba(176,138,66,.55),0 18px 44px rgba(107,68,40,.28)}
-.medallion .mono{font-family:var(--script);font-size:3rem;line-height:1;padding-top:6px}
-.medallion .ring{position:absolute;top:8px;left:8px;width:calc(100% - 16px);height:calc(100% - 16px);color:var(--gold);opacity:.75}
-.gate .invited{font-family:var(--serif);font-style:italic;color:var(--cocoa);font-size:1.25rem;margin:18px 0 0;text-shadow:0 1px 0 rgba(255,255,255,.6)}
-.gate .tap{margin-top:22px;font-family:var(--deco);letter-spacing:.42em;font-size:.68rem;color:var(--cocoa);text-transform:uppercase;animation:pulse 2.4s ease-in-out infinite}
-.gate .plume{position:absolute;width:64px;top:-74px;color:#8a6a33;filter:drop-shadow(0 1px 0 rgba(255,255,255,.7))}
-.gate .plume.l{left:calc(50% - 98px);transform:rotate(-24deg)}
-.gate .plume.r{right:calc(50% - 98px);transform:scaleX(-1) rotate(-24deg)}
-@keyframes pulse{50%{opacity:.45}}
-.gate.open .drape.l{transform:translateX(-102%)}
-.gate.open .drape.r{transform:translateX(102%)}
-.gate.open .valance{transform:translateY(-100%)}
-.gate.open .seal{opacity:0;transform:scale(.9)}
-.gate.gone{display:none}
+/* ---------- video intro (Google Flow envelope) ---------- */
+.intro{position:fixed;inset:0;z-index:60;display:none;place-items:center;overflow:hidden;cursor:pointer;background:var(--ivory);transition:opacity 1.2s ease,visibility 1.2s}
+.js .intro{display:grid}
+.intro::before{content:"";position:absolute;inset:-40px;background:url(images/intro-poster.webp) center/cover;filter:blur(28px) brightness(1.05);opacity:.7}
+.intro video{position:relative;height:100%;width:100%;max-width:calc(100vh * 9 / 16);object-fit:cover;box-shadow:0 0 60px rgba(107,68,40,.25)}
+@media (max-aspect-ratio:9/16){.intro video{max-width:none}}
+.intro .prompt{position:absolute;left:0;right:0;bottom:max(7vh,40px);text-align:center;pointer-events:none;transition:opacity .6s}
+.intro .prompt .invited{font-family:var(--script);font-size:2.3rem;line-height:1.1;margin:0;color:var(--gold-lo);text-shadow:0 0 14px #fffaf0,0 0 6px #fffaf0,0 0 2px #fffaf0}
+.intro .prompt .tap{display:inline-block;margin-top:12px;padding:9px 20px;font-family:var(--deco);letter-spacing:.38em;font-size:.68rem;text-transform:uppercase;color:var(--cocoa);background:rgba(251,246,236,.88);border:1px solid var(--gold);animation:pulse 2.4s ease-in-out infinite}
+.intro .skip{position:absolute;top:max(18px,env(safe-area-inset-top));right:18px;z-index:2;font-family:var(--deco);font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--cocoa);background:rgba(251,246,236,.8);border:1px solid var(--line);padding:8px 14px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .5s}
+.intro.playing{cursor:default}
+.intro.playing .prompt{opacity:0}
+.intro.playing .skip{opacity:1;pointer-events:auto}
+.intro.done{opacity:0;visibility:hidden}
+@keyframes pulse{50%{opacity:.5}}
 
 /* ---------- hero ---------- */
 .hero{position:relative;min-height:100svh;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 24px 56px;text-align:center;
@@ -260,17 +246,13 @@ footer .credit a{color:var(--gold-lo);text-underline-offset:3px}
   </defs>
 </svg>
 
-<!-- Champagne curtain opening -->
-<div class="gate" id="gate" role="button" tabindex="0" aria-label="Open the invitation">
-  <div class="drape l"></div><div class="drape r"></div>
-  <div class="valance"></div>
-  <div class="seal">
-    <svg class="plume l" viewBox="-4 0 100 200" aria-hidden="true"><use href="#feather"/></svg>
-    <svg class="plume r" viewBox="-4 0 100 200" aria-hidden="true"><use href="#feather"/></svg>
-    <div class="medallion"><svg class="ring" aria-hidden="true"><use href="#ring"/></svg><span class="mono gilt">H&amp;G</span></div>
-    <p class="invited">You are cordially invited</p>
-    <p class="tap">Tap to open</p>
-  </div>
+<!-- Video intro made in Google Flow -->
+<div class="intro" id="intro" role="button" tabindex="0" aria-label="Open the invitation">
+  <video id="intro-video" playsinline preload="auto" poster="images/intro-poster.webp">
+    <source src="images/intro.mp4" type="video/mp4"/>
+  </video>
+  <div class="prompt"><p class="invited">You are cordially invited</p><span class="tap">Tap to open</span></div>
+  <button type="button" class="skip" id="skip">Skip</button>
 </div>
 
 <canvas id="glitter" aria-hidden="true"></canvas>
@@ -411,18 +393,30 @@ footer .credit a{color:var(--gold-lo);text-underline-offset:3px}
 (function(){
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* curtain gate */
-  var gate = document.getElementById('gate');
+  /* video intro: tap to play the envelope opening, then fade into the page */
+  var intro = document.getElementById('intro'), vid = document.getElementById('intro-video');
   document.body.classList.add('locked');
-  function openGate(){
-    if (gate.classList.contains('open')) return;
-    gate.classList.add('open');
+  function finish(){
+    if (intro.classList.contains('done')) return;
+    intro.classList.add('done');
     document.body.classList.remove('locked');
-    setTimeout(function(){ gate.classList.add('gone'); }, reduce ? 0 : 2000);
+    try { vid.pause(); } catch (err) {}
+    setTimeout(function(){ intro.style.display = 'none'; }, 1300);
   }
-  gate.addEventListener('click', openGate);
-  gate.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openGate(); } });
-  gate.focus();
+  function start(){
+    if (intro.classList.contains('playing')) return;
+    intro.classList.add('playing');
+    if (reduce) return finish();
+    var p = vid.play();
+    if (p && p.catch) p.catch(function(){ vid.muted = true; vid.play().catch(finish); });
+  }
+  intro.addEventListener('click', start);
+  intro.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); start(); } });
+  document.getElementById('skip').addEventListener('click', function(e){ e.stopPropagation(); finish(); });
+  vid.addEventListener('ended', finish);
+  vid.addEventListener('error', finish);
+  vid.addEventListener('timeupdate', function(){ if (vid.duration && vid.currentTime > vid.duration - 1.1) finish(); });
+  intro.focus();
 
   /* countdown to 26 Dec 2026, 6:00 PM Cairo time */
   var target = new Date('2026-12-26T18:00:00+02:00').getTime();
