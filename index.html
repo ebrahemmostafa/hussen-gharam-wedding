@@ -199,7 +199,7 @@ textarea.input{resize:none}
 .hint{color:var(--muted);font-size:.95rem;margin:-2px 0 12px}
 .row-btns{display:flex;gap:10px}
 .row-btns .btn{padding:10px 14px;font-size:.64rem}
-.guest{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end;margin-top:12px}
+.guest{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end;margin-top:12px}
 .guest .kind{grid-column:1/-1;font-family:var(--deco);font-size:.6rem;letter-spacing:.24em;color:var(--muted);text-transform:uppercase;margin-bottom:-4px}
 .guest button{background:#fffcf6;border:1px solid var(--line);color:var(--muted);width:34px;height:34px;cursor:pointer;font-size:1.1rem;line-height:1}
 .guest button:hover{color:var(--gold-lo);border-color:var(--gold)}
@@ -366,16 +366,11 @@ footer .credit a{color:var(--gold-lo);text-underline-offset:3px}
         </div>
       </div>
       <div class="field"><label for="fullname">Full name *</label><input class="input" id="fullname" name="fullname" required placeholder="Your full name" autocomplete="name"/></div>
-      <div class="field"><label for="allergies">Allergies or dietary requirements</label><input class="input" id="allergies" name="allergies" placeholder="e.g. gluten-free, lactose intolerant..."/></div>
-      <div class="field"><label for="phone">Contact phone *</label><input class="input" id="phone" name="phone" type="tel" required placeholder="+20 100 000 0000" autocomplete="tel"/></div>
       <div class="field"><span class="label">Companions</span>
-        <p class="hint">Add the adults joining you and note any allergies they may have.</p>
+        <p class="hint">Add the adults joining you.</p>
         <div class="row-btns"><button type="button" class="btn" data-add>+ Add guest</button></div>
         <div id="guests"></div>
       </div>
-      <div class="field"><label class="choice"><input type="checkbox" name="transport"/><span class="box"></span>I need transport to the venue</label></div>
-      <div class="field"><label for="hotel">Hotel / Accommodation / Area</label><input class="input" id="hotel" name="hotel" placeholder="e.g. Zamalek, New Cairo..."/></div>
-      <div class="field"><label for="song">Song you&rsquo;d love to hear</label><input class="input" id="song" name="song" placeholder="e.g. Viva la Vida - Coldplay"/></div>
       <div class="field"><label for="message">Message for the couple (optional)</label><textarea class="input" id="message" name="message" rows="3" placeholder="Write us a few words..."></textarea></div>
       <button type="submit" class="btn solid">Send RSVP</button>
     </form>
@@ -452,8 +447,7 @@ footer .credit a{color:var(--gold-lo);text-underline-offset:3px}
     var row = document.createElement('div');
     row.className = 'guest';
     row.innerHTML = '<span class="kind">Guest ' + count + '</span>' +
-      '<input class="input" name="guest_' + count + '_name" placeholder="Name" aria-label="Guest name"/>' +
-      '<input class="input" name="guest_' + count + '_allergies" placeholder="Allergies" aria-label="Guest allergies"/>' +
+      '<input class="input" name="guest_' + count + '_name" placeholder="Guest name" aria-label="Guest name"/>' +
       '<button type="button" aria-label="Remove guest">&times;</button>';
     row.querySelector('button').addEventListener('click', function(){ row.remove(); });
     guests.appendChild(row);
