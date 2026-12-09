@@ -91,6 +91,12 @@ h2.script{font-size:clamp(2.7rem,12.5vw,3.4rem)}
 .intro.done{opacity:0;visibility:hidden}
 @keyframes pulse{50%{opacity:.5}}
 
+/* gold monogram seal (footer) */
+.medallion{width:132px;height:132px;margin:0 auto;border-radius:50%;display:grid;place-items:center;position:relative;
+  background:radial-gradient(circle at 35% 30%,#fffdf8,#f1e4c9 75%);box-shadow:0 0 0 1px var(--gold),0 0 0 6px var(--ivory),0 0 0 7px rgba(176,138,66,.55),0 18px 44px rgba(107,68,40,.28)}
+.medallion .mono{font-family:var(--script);font-size:3rem;line-height:1;padding-top:6px;position:relative}
+.medallion .ring{position:absolute;top:8px;left:8px;width:calc(100% - 16px);height:calc(100% - 16px);color:var(--gold);opacity:.75}
+
 /* ---------- hero ---------- */
 .hero{position:relative;min-height:100svh;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 24px 56px;text-align:center;
   background:url(images/chandeliers.webp) center 12%/100% auto no-repeat,var(--ivory)}
