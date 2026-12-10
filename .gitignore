@@ -2,6 +2,8 @@
 *.jpg
 Screenshot*.png
 index.original.html
+# source video the background music was extracted from
+Nagham arabi.mp4
 .claude/
 # old template images no longer used
 assets/*

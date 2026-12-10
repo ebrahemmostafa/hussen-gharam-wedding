@@ -89,6 +89,15 @@ h2.script{font-size:clamp(2.7rem,12.5vw,3.4rem)}
 .intro.playing .prompt{opacity:0}
 .intro.playing .skip{opacity:1;pointer-events:auto}
 .intro.done{opacity:0;visibility:hidden}
+
+/* ---------- background music toggle ---------- */
+.music{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:50;width:46px;height:46px;border-radius:50%;display:none;place-items:center;padding:0;cursor:pointer;color:var(--gold-lo);background:rgba(251,246,236,.9);border:1px solid var(--gold);box-shadow:0 6px 18px rgba(107,68,40,.18);opacity:0;transition:opacity .8s}
+.music.show{display:grid;opacity:1}
+.music svg{width:20px;height:20px}
+.music .off{display:none}
+.music.muted .on{display:none}
+.music.muted .off{display:block}
+.music:not(.muted) svg{animation:pulse 2.4s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.5}}
 
 /* gold monogram seal (footer) */
@@ -264,6 +273,13 @@ footer .credit a{color:var(--gold-lo);text-underline-offset:3px}
   <button type="button" class="skip" id="skip">Skip</button>
 </div>
 
+<!-- Background music -->
+<audio id="bg-music" src="audio/nagham.m4a" loop preload="auto"></audio>
+<button type="button" class="music" id="music-toggle" aria-label="Mute music" aria-pressed="false">
+  <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+  <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path d="M3 3l18 18"/></svg>
+</button>
+
 <canvas id="glitter" aria-hidden="true"></canvas>
 
 <main class="page">
@@ -402,16 +418,61 @@ footer .credit a{color:var(--gold-lo);text-underline-offset:3px}
   /* video intro: tap to play the envelope opening, then fade into the page */
   var intro = document.getElementById('intro'), vid = document.getElementById('intro-video');
   document.body.classList.add('locked');
+
+  /* background music: unlocked by the "Tap to open" gesture, starts once the intro ends */
+  var music = document.getElementById('bg-music'), toggle = document.getElementById('music-toggle');
+  var userMuted = false, fadeTimer;
+  function setMutedUI(m){
+    toggle.classList.toggle('muted', m);
+    toggle.setAttribute('aria-pressed', m ? 'true' : 'false');
+    toggle.setAttribute('aria-label', m ? 'Play music' : 'Mute music');
+  }
+  function fadeIn(){
+    clearInterval(fadeTimer);
+    music.volume = 0;
+    fadeTimer = setInterval(function(){
+      var v = Math.min(0.6, music.volume + 0.03);
+      music.volume = v;
+      if (v >= 0.6) clearInterval(fadeTimer);
+    }, 100);
+  }
+  function playMusic(){
+    var p = music.play();
+    if (p && p.then) p.then(function(){ setMutedUI(false); fadeIn(); }).catch(function(){ setMutedUI(true); });
+    else { setMutedUI(false); fadeIn(); }
+  }
+  function unlockMusic(){
+    music.muted = true;
+    var p = music.play();
+    var done = function(){
+      if (!toggle.classList.contains('show')) { music.pause(); music.currentTime = 0; }
+      music.muted = false;
+    };
+    if (p && p.then) p.then(done).catch(function(){ music.muted = false; }); else done();
+  }
+  toggle.addEventListener('click', function(){
+    if (music.paused) { userMuted = false; playMusic(); }
+    else { userMuted = true; music.pause(); setMutedUI(true); }
+  });
+  document.addEventListener('visibilitychange', function(){
+    if (!toggle.classList.contains('show')) return;
+    if (document.hidden) music.pause();
+    else if (!userMuted) playMusic();
+  });
+
   function finish(){
     if (intro.classList.contains('done')) return;
     intro.classList.add('done');
     document.body.classList.remove('locked');
     try { vid.pause(); } catch (err) {}
     setTimeout(function(){ intro.style.display = 'none'; }, 1300);
+    toggle.classList.add('show');
+    playMusic();
   }
   function start(){
     if (intro.classList.contains('playing')) return;
     intro.classList.add('playing');
+    unlockMusic();
     if (reduce) return finish();
     var p = vid.play();
     if (p && p.catch) p.catch(function(){ vid.muted = true; vid.play().catch(finish); });
