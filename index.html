@@ -172,8 +172,11 @@ h2.script{font-size:clamp(2.7rem,12.5vw,3.4rem)}
 .dress .script{font-size:2.4rem;color:var(--gold)}
 .dress p{margin:10px 0 0;color:var(--text)}
 .dress .note{font-style:italic;color:var(--muted);font-size:.98rem;margin-top:14px}
-.swatches{display:flex;justify-content:center;gap:12px;margin-top:22px}
-.swatches span{width:38px;height:38px;border-radius:50%;box-shadow:0 0 0 1px var(--gold),0 0 0 4px #fffaf0,0 0 0 5px rgba(176,138,66,.4)}
+.attire{display:grid;grid-template-columns:1fr 1fr;margin-top:18px}
+.attire > div{padding:4px 12px}
+.attire > div + div{border-left:1px solid var(--line)}
+.attire h3{margin:0;font-family:var(--deco);font-weight:500;font-size:.95rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-lo)}
+.attire p{margin:6px 0 0;font-size:1.02rem;line-height:1.35}
 .plumes{display:flex;justify-content:center;gap:4px;margin:0 auto -6px;color:var(--sand)}
 .plumes svg{width:46px}
 .plumes svg:first-child{transform:rotate(-18deg)}
@@ -319,9 +322,9 @@ footer .credit a{color:var(--gold-lo);text-underline-offset:3px}
     <div class="frame note-card">
       <svg class="corner tl"><use href="#corner"/></svg><svg class="corner tr"><use href="#corner"/></svg><svg class="corner bl"><use href="#corner"/></svg><svg class="corner br"><use href="#corner"/></svg>
       <p class="script">A Gentle Note</p>
-      <p class="en">We adore your little ones, but we have planned this evening as an adults-only celebration. Thank you for understanding &mdash; we hope you enjoy a beautiful night out with us.</p>
+      <p class="en">We wish your little ones a lovely night&rsquo;s sleep while you join us for an evening of celebration!</p>
       <div class="rule"><i></i></div>
-      <p class="ar" lang="ar">نحب أطفالكم كثيرًا، ولكن خصصنا هذه الليلة للكبار فقط. شكرًا لتفهمكم، ونتمنى لكم سهرة جميلة معنا.</p>
+      <p class="ar" lang="ar">نتمنى لصغاركم ليلة هادئة ونوماً هنيئاً، وننتظركم أنتم لتشاركونا فرحتنا.</p>
     </div>
   </section>
 
@@ -332,6 +335,8 @@ footer .credit a{color:var(--gold-lo);text-underline-offset:3px}
     <div class="timeline">
       <div class="event"><span class="t">6:00 PM</span><span class="dot"></span><div class="body"><h3>Guest Arrival</h3><p>Welcome &amp; reception of our guests</p></div></div>
       <div class="event"><span class="t">8:00 PM</span><span class="dot"></span><div class="body"><h3>The Celebration Begins</h3><p>The night we have been waiting for</p></div></div>
+      <div class="event"><span class="t">Later</span><span class="dot"></span><div class="body"><h3>Dinner Buffet</h3><p>Dinner is served</p></div></div>
+      <div class="event"><span class="t">Late Night</span><span class="dot"></span><div class="body"><h3>After Party</h3><p>For the gentlemen &mdash; the night goes on</p></div></div>
     </div>
     <figure class="arch reveal">
       <img src="images/ballroom.webp" alt="Candlelit ballroom with a black and white checkered dance floor" width="688" height="1223" loading="lazy"/>
@@ -346,10 +351,10 @@ footer .credit a{color:var(--gold-lo);text-underline-offset:3px}
     <div class="frame dress">
       <svg class="corner tl"><use href="#corner"/></svg><svg class="corner tr"><use href="#corner"/></svg><svg class="corner bl"><use href="#corner"/></svg><svg class="corner br"><use href="#corner"/></svg>
       <div class="plumes" aria-hidden="true"><svg viewBox="-4 0 100 200"><use href="#feather"/></svg><svg viewBox="-4 0 100 200"><use href="#feather"/></svg><svg viewBox="-4 0 100 200"><use href="#feather"/></svg></div>
-      <p class="script">Black Tie Glamour</p>
-      <p>We kindly ask you to dress formally to join us on this very special day. Think sequins, pearls, velvet &amp; a touch of gold.</p>
-      <div class="swatches" aria-label="Our colour palette: chocolate, cocoa, onyx, champagne and gold">
-        <span style="background:#6b4428"></span><span style="background:#3a2416"></span><span style="background:#17110c"></span><span style="background:#ecdcb6"></span><span style="background:linear-gradient(135deg,#8c6a2f,#f3dfa4,#c9a35b)"></span>
+      <p class="script">Dress to Celebrate</p>
+      <div class="attire">
+        <div><h3>Gentlemen</h3><p>Formal attire</p></div>
+        <div><h3>Ladies</h3><p>No colour theme &mdash; wear whatever makes you shine</p></div>
       </div>
       <p class="note">Please avoid wearing white &mdash; it is reserved for the bride.</p>
     </div>
