@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>RSVP Responses &middot; Hussein &amp; Gharam</title>
+<meta name="robots" content="noindex, nofollow"/>
+<meta name="theme-color" content="#fbf6ec"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&display=swap"/>
+<style>
+:root{
+  --ivory:#fbf6ec; --cream:#f4ead6; --gold:#b08a42; --gold-lo:#7d5c24;
+  --cocoa:#3b2516; --bronze:#6b4428; --text:#4a3222; --muted:#8a7258;
+  --line:rgba(176,138,66,.42); --ok:#5d7a3f; --no:#a8452b;
+  --gilt:linear-gradient(100deg,#7d5c24 0%,#a9843f 22%,#d4b26a 38%,#94702f 56%,#c39d55 74%,#7d5c24 100%);
+  --script:"Pinyon Script",cursive; --deco:"Cinzel",serif; --serif:"Cormorant Garamond",Georgia,serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--cream);color:var(--text);font-family:var(--serif);font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:880px;margin:0 auto;padding:48px 22px 64px}
+header{text-align:center;margin-bottom:30px}
+.eyebrow{font-family:var(--deco);font-size:.66rem;letter-spacing:.38em;text-transform:uppercase;color:var(--muted);margin:0}
+h1{font-family:var(--script);font-weight:400;font-size:clamp(2.6rem,10vw,3.4rem);line-height:1.1;margin:6px 0 0;background:var(--gilt);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--deco);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;padding:11px 16px;border:1px solid var(--gold);color:var(--gold-lo);background:rgba(255,255,255,.6);cursor:pointer;transition:background .3s,color .3s}
+.btn:hover,.btn:focus-visible{background:var(--gold);color:var(--ivory)}
+.btn.solid{background:linear-gradient(100deg,#b8914a,#e6cc8e 45%,#c49e58 70%,#a9843f);color:var(--cocoa);border-color:transparent;font-weight:600}
+.btn:disabled{opacity:.6;cursor:wait}
+.input{width:100%;font:inherit;font-size:1.08rem;color:var(--cocoa);background:rgba(255,255,255,.7);border:0;border-bottom:1px solid var(--line);padding:11px 8px;outline:none}
+.input:focus{border-color:var(--gold);background:#fff}
+
+/* passcode gate */
+.gate{max-width:340px;margin:8vh auto 0;padding:34px 26px;text-align:center;background:linear-gradient(180deg,#fffcf6,#f7eedd);border:1px solid var(--line);box-shadow:0 14px 34px rgba(107,68,40,.08)}
+.gate label{display:block;font-family:var(--deco);font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-lo);margin-bottom:10px}
+.gate .input{text-align:center;letter-spacing:.5em;font-size:1.4rem}
+.gate .btn{width:100%;margin-top:18px;padding:14px}
+.err{min-height:1.4em;margin:12px 0 0;color:var(--no);font-size:1rem}
+
+/* dashboard */
+.board{display:none}
+.board.show{display:block}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}
+.stat{background:#fffcf6;border:1px solid var(--line);padding:16px 10px;text-align:center}
+.stat .n{display:block;font-family:var(--deco);font-size:1.9rem;line-height:1;color:var(--cocoa);font-variant-numeric:tabular-nums}
+.stat .l{display:block;margin-top:8px;font-family:var(--deco);font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.stat.ok .n{color:var(--ok)} .stat.no .n{color:var(--no)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.tools .input{flex:1 1 200px}
+.filters{display:flex;gap:6px}
+.filters .btn[aria-pressed="true"]{background:var(--gold);color:var(--ivory)}
+.list{display:flex;flex-direction:column;gap:10px}
+.card{background:#fffcf6;border:1px solid var(--line);padding:16px 18px;display:grid;grid-template-columns:1fr auto;gap:4px 14px}
+.card .name{font-size:1.25rem;font-weight:600;color:var(--cocoa);overflow-wrap:anywhere}
+.card .tag{align-self:start;font-family:var(--deco);font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;padding:5px 9px;border:1px solid currentColor}
+.card .tag.yes{color:var(--ok)} .card .tag.no{color:var(--no)}
+.card .meta{grid-column:1/-1;color:var(--muted);font-size:.95rem}
+.card .comp{grid-column:1/-1;font-size:1.02rem;overflow-wrap:anywhere}
+.card .msg{grid-column:1/-1;margin:6px 0 0;padding-left:12px;border-left:2px solid var(--line);font-style:italic;white-space:pre-wrap;overflow-wrap:anywhere}
+.card .row-end{grid-column:1/-1;display:flex;justify-content:flex-end}
+.card .row-end button{background:none;border:0;color:var(--muted);font:inherit;font-size:.9rem;cursor:pointer;text-decoration:underline;padding:2px 0}
+.card .row-end button:hover{color:var(--no)}
+.empty{text-align:center;color:var(--muted);padding:40px 0}
+.status{text-align:center;color:var(--muted);font-size:.95rem;margin:18px 0 0}
+@media (max-width:600px){.stats{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">Hussein &amp; Gharam &middot; 26 &middot; 12 &middot; 2026</p>
+    <h1>RSVP Responses</h1>
+  </header>
+
+  <form class="gate" id="gate" autocomplete="off">
+    <label for="code">Passcode</label>
+    <input class="input" id="code" type="password" inputmode="numeric" autocomplete="off" maxlength="20" required autofocus/>
+    <button class="btn solid" type="submit" id="unlock">View responses</button>
+    <p class="err" id="gate-err" role="alert"></p>
+  </form>
+
+  <section class="board" id="board" aria-live="polite">
+    <div class="stats">
+      <div class="stat"><span class="n" id="s-replies">0</span><span class="l">Replies</span></div>
+      <div class="stat ok"><span class="n" id="s-yes">0</span><span class="l">Attending</span></div>
+      <div class="stat no"><span class="n" id="s-no">0</span><span class="l">Declined</span></div>
+      <div class="stat"><span class="n" id="s-guests">0</span><span class="l">Total guests</span></div>
+    </div>
+    <div class="tools">
+      <input class="input" id="search" type="search" placeholder="Search names or messages" aria-label="Search"/>
+      <div class="filters" role="group" aria-label="Filter">
+        <button class="btn" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="btn" type="button" data-filter="yes" aria-pressed="false">Yes</button>
+        <button class="btn" type="button" data-filter="no" aria-pressed="false">No</button>
+      </div>
+      <button class="btn" type="button" id="refresh">Refresh</button>
+      <button class="btn" type="button" id="csv">Download CSV</button>
+      <button class="btn" type="button" id="lock">Lock</button>
+    </div>
+    <div class="list" id="list"></div>
+    <p class="status" id="status"></p>
+  </section>
+</div>
+
+<script src="supabase-config.js"></script>
+<script>
+(function(){
+  var cfg = window.SUPABASE || {};
+  var base = String(cfg.url || '').replace(/\/$/, '');
+  var gate = document.getElementById('gate'), codeIn = document.getElementById('code'), gateErr = document.getElementById('gate-err');
+  var unlockBtn = document.getElementById('unlock'), board = document.getElementById('board');
+  var list = document.getElementById('list'), statusEl = document.getElementById('status'), search = document.getElementById('search');
+  var passcode = '', rows = [], filter = 'all';
+
+  function rpc(name, args){
+    return fetch(base + '/rest/v1/rpc/' + name, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: cfg.key, Authorization: 'Bearer ' + cfg.key },
+      body: JSON.stringify(args)
+    }).then(function(res){
+      return res.text().then(function(t){
+        var data = t ? JSON.parse(t) : null;
+        if (!res.ok) throw new Error((data && data.message) || ('HTTP ' + res.status));
+        if (data && data.error) { var e = new Error(data.error); e.gate = data.error; throw e; }
+        return data;
+      });
+    });
+  }
+  function gateMessage(err){
+    if (err.gate === 'wrong') return 'Wrong passcode.';
+    if (err.gate === 'locked') return 'Too many wrong tries. Please wait 15 minutes and try again.';
+    return 'Could not connect: ' + err.message;
+  }
+
+  function el(tag, cls, text){ var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  function fmtDate(s){
+    try { return new Date(s).toLocaleString('en-GB', { day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit', timeZone:'Africa/Cairo' }); }
+    catch (e) { return s; }
+  }
+  function headcount(r){ return r.attending ? 1 + (r.companions ? r.companions.length : 0) : 0; }
+
+  function render(){
+    var yes = rows.filter(function(r){ return r.attending; });
+    document.getElementById('s-replies').textContent = rows.length;
+    document.getElementById('s-yes').textContent = yes.length;
+    document.getElementById('s-no').textContent = rows.length - yes.length;
+    document.getElementById('s-guests').textContent = yes.reduce(function(n, r){ return n + headcount(r); }, 0);
+
+    var q = search.value.trim().toLowerCase();
+    var shown = rows.filter(function(r){
+      if (filter === 'yes' && !r.attending) return false;
+      if (filter === 'no' && r.attending) return false;
+      if (!q) return true;
+      return [r.full_name, r.message || ''].concat(r.companions || []).join(' ').toLowerCase().indexOf(q) !== -1;
+    });
+
+    list.textContent = '';
+    if (!shown.length) { list.appendChild(el('p', 'empty', rows.length ? 'No replies match.' : 'No replies yet.')); return; }
+    shown.forEach(function(r){
+      var card = el('article', 'card');
+      card.appendChild(el('div', 'name', r.full_name));
+      card.appendChild(el('span', 'tag ' + (r.attending ? 'yes' : 'no'), r.attending ? 'Attending' : 'Declined'));
+      var meta = fmtDate(r.created_at);
+      if (r.attending) meta += ' · ' + headcount(r) + (headcount(r) === 1 ? ' guest' : ' guests');
+      card.appendChild(el('div', 'meta', meta));
+      if (r.companions && r.companions.length) card.appendChild(el('div', 'comp', 'With: ' + r.companions.join(', ')));
+      if (r.message) card.appendChild(el('p', 'msg', r.message));
+      var end = el('div', 'row-end'), del = el('button', null, 'Delete');
+      del.type = 'button';
+      del.addEventListener('click', function(){ remove(r); });
+      end.appendChild(del); card.appendChild(end);
+      list.appendChild(card);
+    });
+  }
+
+  function load(){
+    statusEl.textContent = 'Loading...';
+    return rpc('hg_get_rsvps', { p_passcode: passcode }).then(function(data){
+      rows = (data && data.rows) || [];
+      render();
+      statusEl.textContent = 'Updated ' + new Date().toLocaleTimeString('en-GB', { hour:'2-digit', minute:'2-digit' });
+    });
+  }
+
+  function remove(r){
+    if (!confirm('Delete the reply from "' + r.full_name + '"? This cannot be undone.')) return;
+    rpc('hg_delete_rsvp', { p_passcode: passcode, p_id: r.id }).then(load).catch(function(err){ statusEl.textContent = 'Could not delete: ' + gateMessage(err); });
+  }
+
+  function lock(){
+    passcode = ''; rows = []; list.textContent = '';
+    try { sessionStorage.removeItem('rsvp-pass'); } catch (e) {}
+    board.classList.remove('show'); gate.style.display = '';
+    codeIn.value = ''; codeIn.focus();
+  }
+
+  function unlock(code, silent){
+    if (!base || base.indexOf('YOUR-') !== -1) { gateErr.textContent = 'Supabase is not configured yet (supabase-config.js).'; return; }
+    passcode = code; unlockBtn.disabled = true; gateErr.textContent = '';
+    load().then(function(){
+      try { sessionStorage.setItem('rsvp-pass', code); } catch (e) {}
+      gate.style.display = 'none'; board.classList.add('show');
+    }).catch(function(err){
+      passcode = '';
+      try { sessionStorage.removeItem('rsvp-pass'); } catch (e) {}
+      if (!silent) gateErr.textContent = gateMessage(err);
+      codeIn.select();
+    }).then(function(){ unlockBtn.disabled = false; });
+  }
+
+  gate.addEventListener('submit', function(e){ e.preventDefault(); if (codeIn.value.trim()) unlock(codeIn.value.trim()); });
+  search.addEventListener('input', render);
+  document.querySelectorAll('[data-filter]').forEach(function(b){
+    b.addEventListener('click', function(){
+      filter = b.getAttribute('data-filter');
+      document.querySelectorAll('[data-filter]').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      render();
+    });
+  });
+  document.getElementById('refresh').addEventListener('click', function(){ load().catch(function(err){ statusEl.textContent = 'Could not refresh: ' + gateMessage(err); }); });
+  document.getElementById('lock').addEventListener('click', lock);
+  document.getElementById('csv').addEventListener('click', function(){
+    function cell(v){ v = String(v == null ? '' : v); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; }
+    var lines = [['Name','Attending','Guests','Companions','Message','Received'].map(cell).join(',')];
+    rows.forEach(function(r){
+      lines.push([r.full_name, r.attending ? 'Yes' : 'No', headcount(r), (r.companions || []).join('; '), r.message || '', fmtDate(r.created_at)].map(cell).join(','));
+    });
+    var blob = new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'rsvp-responses.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+  });
+
+  var saved = null;
+  try { saved = sessionStorage.getItem('rsvp-pass'); } catch (e) {}
+  if (saved) unlock(saved, true);
+})();
+</script>
+</body>
+</html>

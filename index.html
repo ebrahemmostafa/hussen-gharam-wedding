@@ -216,6 +216,9 @@ textarea.input{resize:none}
 .guest button{background:#fffcf6;border:1px solid var(--line);color:var(--muted);width:34px;height:34px;cursor:pointer;font-size:1.1rem;line-height:1}
 .guest button:hover{color:var(--gold-lo);border-color:var(--gold)}
 form .btn.solid{width:100%;padding:16px;font-size:.78rem;margin-top:6px}
+form .btn.solid:disabled{opacity:.6;cursor:wait}
+.form-error{display:none;margin:14px 0 0;text-align:center;color:#a8452b;font-size:1rem}
+.form-error.show{display:block}
 .thanks{display:none;margin-top:30px}
 .thanks.show{display:block}
 .thanks .script{font-size:2.6rem}
@@ -394,6 +397,7 @@ footer .credit a{color:var(--gold-lo);text-underline-offset:3px}
       </div>
       <div class="field"><label for="message">Message for the couple (optional)</label><textarea class="input" id="message" name="message" rows="3" placeholder="Write us a few words..."></textarea></div>
       <button type="submit" class="btn solid">Send RSVP</button>
+      <p class="form-error" id="rsvp-error" role="alert"></p>
     </form>
     <div class="thanks" id="thanks" role="status">
       <p class="script gilt">Thank you</p>
@@ -411,6 +415,7 @@ footer .credit a{color:var(--gold-lo);text-underline-offset:3px}
   </footer>
 </main>
 
+<script src="supabase-config.js"></script>
 <script>
 (function(){
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -520,15 +525,40 @@ footer .credit a{color:var(--gold-lo);text-underline-offset:3px}
     row.querySelector('input').focus();
   });
 
-  /* RSVP submit (no backend yet: keeps the reply in this browser) */
-  var form = document.getElementById('rsvp-form');
+  /* RSVP submit: saved to Supabase (see supabase/setup.sql and supabase-config.js) */
+  var form = document.getElementById('rsvp-form'), formError = document.getElementById('rsvp-error');
+  var sendBtn = form.querySelector('button[type="submit"]');
+  function showError(msg){ formError.textContent = msg; formError.classList.add('show'); }
   form.addEventListener('submit', function(e){
     e.preventDefault();
+    formError.classList.remove('show');
     var bad = Array.prototype.filter.call(form.querySelectorAll('[required]'), function(i){ return !i.value.trim(); });
     if (bad.length) { bad[0].focus(); bad[0].style.borderColor = '#c0563a'; return; }
-    try { localStorage.setItem('rsvp', JSON.stringify(Object.fromEntries(new FormData(form)))); } catch (err) {}
-    form.style.display = 'none';
-    document.getElementById('thanks').classList.add('show');
+    var cfg = window.SUPABASE;
+    if (!cfg || !cfg.url || cfg.url.indexOf('YOUR-') !== -1) { showError('RSVP is not connected yet. Please try again later.'); return; }
+    var data = new FormData(form);
+    var companions = Array.prototype.map.call(guests.querySelectorAll('input'), function(i){ return i.value.trim(); })
+      .filter(Boolean).slice(0, 10);
+    var message = String(data.get('message') || '').trim().slice(0, 1000);
+    var body = {
+      full_name: String(data.get('fullname')).trim().slice(0, 120),
+      attending: data.get('attending') === 'yes',
+      companions: data.get('attending') === 'yes' ? companions : [],
+      message: message || null
+    };
+    sendBtn.disabled = true; sendBtn.textContent = 'Sending...';
+    fetch(cfg.url.replace(/\/$/, '') + '/rest/v1/hg_rsvps', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: cfg.key, Authorization: 'Bearer ' + cfg.key, Prefer: 'return=minimal' },
+      body: JSON.stringify(body)
+    }).then(function(res){
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      try { localStorage.setItem('rsvp', JSON.stringify(body)); } catch (err) {}
+      form.style.display = 'none';
+      document.getElementById('thanks').classList.add('show');
+    }).catch(function(){
+      showError('Sorry, your reply could not be sent. Please check your connection and try again.');
+    }).then(function(){ sendBtn.disabled = false; sendBtn.textContent = 'Send RSVP'; });
   });
   form.addEventListener('input', function(e){ e.target.style.borderColor = ''; });
 
