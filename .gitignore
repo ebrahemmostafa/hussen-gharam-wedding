@@ -1,5 +1,6 @@
 # reference photos and working files (not part of the site)
 *.jpg
+!images/*.jpg
 Screenshot*.png
 index.original.html
 # source video the background music was extracted from
