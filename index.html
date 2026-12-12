@@ -127,6 +127,11 @@ h2.script{font-size:clamp(2.7rem,12.5vw,3.4rem)}
 .portrait::before{content:"";position:absolute;inset:4px;border:1px solid rgba(176,138,66,.22);border-radius:166px 166px 6px 6px;pointer-events:none}
 .portrait img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center 88%;border-radius:160px 160px 3px 3px}
 .portrait-names{font-size:2.6rem;margin-top:22px}
+.portrait .slides{position:relative}
+.portrait .slides img{display:block;transition:opacity 1.4s ease}
+.portrait .slides img+img{position:absolute;top:0;left:0;height:100%;opacity:0}
+.portrait .slides img.on{opacity:1}
+.portrait .slides img.off{opacity:0}
 
 /* ---------- countdown ---------- */
 .count{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:30px}
@@ -306,7 +311,11 @@ footer .credit a{color:var(--gold-lo);text-underline-offset:3px}
   <!-- COUPLE -->
   <section class="reveal" style="padding-top:24px">
     <figure class="portrait">
-      <img src="images/couple.webp" alt="Hussein and Gharam" width="900" height="1200" loading="lazy"/>
+      <div class="slides">
+        <img src="images/couple.webp" alt="Hussein and Gharam" width="900" height="1200" loading="lazy"/>
+        <img src="images/couple-2.webp" alt="Hussein and Gharam at night overlooking Cairo" width="900" height="1200" loading="lazy"/>
+        <img src="images/couple-3.webp" alt="Hussein and Gharam at sunset overlooking Cairo" width="900" height="1200" loading="lazy"/>
+      </div>
     </figure>
     <p class="script gilt portrait-names">Hussein &amp; Gharam</p>
     <p class="eyebrow" style="margin-top:8px">invite you to celebrate their wedding</p>
@@ -419,6 +428,15 @@ footer .credit a{color:var(--gold-lo);text-underline-offset:3px}
 <script>
 (function(){
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* couple portrait: crossfade between the photos every few seconds */
+  var slides = document.querySelectorAll('.portrait .slides img'), cur = 0;
+  if (slides.length > 1) setInterval(function(){
+    if (document.hidden) return;
+    slides[cur].classList.remove('on'); slides[cur].classList.add('off');
+    cur = (cur + 1) % slides.length;
+    slides[cur].classList.remove('off'); slides[cur].classList.add('on');
+  }, 4000);
 
   /* video intro: tap to play the envelope opening, then fade into the page */
   var intro = document.getElementById('intro'), vid = document.getElementById('intro-video');
